@@ -5,20 +5,55 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 import { nav } from '@/lib/company';
 
+const mobileLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/products/pks-charcoal', label: 'PKS Charcoal' },
+  { href: '/products/copra', label: 'Copra' },
+  { href: '/supply-chain', label: 'Supply Chain' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function linkOn(path: string, href: string) {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+
 export default function Header() {
   const path = usePathname();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+
   useEffect(() => {
     const f = () => setSolid(window.scrollY > 30);
     f();
     window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
-  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
+
+  useEffect(() => { setOpen(false); }, [path]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('nav-lock', open);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    const onResize = () => {
+      if (window.matchMedia('(min-width: 1101px)').matches) setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.documentElement.classList.remove('nav-lock');
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [open]);
+
   const light = solid || open;
   return (
-    <header className={`hdr ${light ? 'hdr-solid' : ''}`}>
+    <header className={`hdr ${light ? 'hdr-solid' : ''} ${open ? 'hdr-open' : ''}`}>
       <div className="hdr-in">
         <Link href="/" className="hdr-logo" aria-label="Reach Global Impex Inc. — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,18 +74,31 @@ export default function Header() {
           )}
         </nav>
         <Link href="/contact" className="btn btn-brand hdr-cta">Request a quote <ArrowRight size={16} /></Link>
-        <button className="hdr-burger" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+        <button
+          type="button"
+          className="hdr-burger"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+        >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
-      {open && (
-        <div className="hdr-mobile">
-          {[{ href: '/', label: 'Home' }, { href: '/products/pks-charcoal', label: 'PKS Charcoal' }, { href: '/products/copra', label: 'Copra' }, { href: '/supply-chain', label: 'Supply Chain' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }].map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
-          ))}
-          <Link href="/contact" className="btn btn-brand" onClick={() => setOpen(false)}>Request a quote <ArrowRight size={16} /></Link>
-        </div>
-      )}
+      <button
+        type="button"
+        className={`hdr-backdrop${open ? ' is-open' : ''}`}
+        aria-label="Close menu"
+        aria-hidden={!open}
+        tabIndex={-1}
+        onClick={() => setOpen(false)}
+      />
+      <nav id="mobile-nav" className={`hdr-mobile${open ? ' is-open' : ''}`} aria-label="Mobile" aria-hidden={!open} inert={!open}>
+        {mobileLinks.map((l) => (
+          <Link key={l.href} href={l.href} className={linkOn(path, l.href) ? 'on' : ''} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{l.label}</Link>
+        ))}
+        <Link href="/contact" className="btn btn-brand" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Request a quote <ArrowRight size={16} /></Link>
+      </nav>
     </header>
   );
 }
