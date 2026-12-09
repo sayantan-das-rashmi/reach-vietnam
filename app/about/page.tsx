@@ -1,6 +1,62 @@
-import {Navigation,Footer} from '../components/Navigation';
-import BusinessLines from '../components/BusinessLines';
-import {company} from '@/lib/company';
-import {MapPin,Mail,Phone} from 'lucide-react';
-export const metadata={title:'Our Company | Reach Vietnam Company Limited'};
-export default function About(){return <main id="top"><Navigation light/><section className="page-heading wrap"><p className="eyebrow">REACH VIETNAM COMPANY LIMITED</p><h1>How Reach Vietnam<br/><em>works.</em></h1><p>We connect buyers to Vietnam&rsquo;s charcoal, biomass fuel, produce and spice producers through an established network spanning sourcing, distribution and logistics — verifying grade, capacity and compliance before a single container ships.</p><div className="about-office"><span><MapPin size={16}/> Office: {company.officeLabel}</span><a href={'mailto:'+company.email}><Mail size={16}/> {company.email}</a><a href={'tel:'+company.phoneDial}><Phone size={16}/> {company.phoneDisplay}</a></div></section><BusinessLines/><section className="wrap editorial-section"><p className="eyebrow">HOW WE THINK</p><div className="intro-grid"><h2>Start with the<br/><em>buyer’s brief.</em></h2><div><p className="lead">A good supply conversation is specific.</p><p>Tell us the product, intended use, grade, target volume, destination and timing. We can then align material options and reference specifications with the enquiry, while confirming actual availability and order terms before any commitment.</p><p>Across energy and food categories, the operating details differ. Charcoal buyers assess heat and ash; biomass buyers assess feedstock and moisture; produce and spice buyers focus on grade, packing and destination requirements.</p><a href="/contact" className="text-link">Prepare an enquiry ↗</a></div></div><div className="principles">{[['01','Understand the requirement','Product, application, volume and destination come first.'],['02','Confirm the grade','Compare reference data, samples and lot-specific requirements.'],['03','Plan the shipment','Agree packing, documents, terms and timing for the market.']].map(([n,t,d])=><div key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div></section><Footer/></main>}
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { Target, Handshake, Leaf, ShieldCheck } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import Reveal from '../components/Reveal';
+import CTA from '../components/CTA';
+
+export const metadata: Metadata = { title: 'About', description: 'Reach Global Impex Inc. — a Philippines-based exporter focused on PKS charcoal and copra.' };
+
+export default function About() {
+  return (
+    <>
+      <PageHero eyebrow="About us" title={<>Focused on <em>two</em> products. Reaching the <em>whole world.</em></>} sub="Reach Global Impex Inc. is a Philippines-based exporter built around PKS charcoal and copra." image="/photos/sorting.webp" />
+
+      <section className="sec">
+        <div className="wrap split">
+          <Reveal dir="left">
+            <p className="eyebrow">Our story</p>
+            <h2>Specialists, <span className="grad">not generalists.</span></h2>
+            <p className="lead">We chose to do two things well. Palm kernel shell charcoal and copra are both rooted in Philippine agriculture, both in steady global demand, and both reward a supplier that knows exactly what’s in every bag.</p>
+            <p>That focus lets us build deep relationships at origin, tune our processing and grading to each product, and give buyers the consistency they need to plan production months ahead.</p>
+          </Reveal>
+          <Reveal dir="right"><div className="about-visual"><div className="av-a"><Image src="/photos/pks-shells.webp" alt="Palm kernel shells" fill sizes="30vw" /></div><div className="av-b"><Image src="/photos/copra-bag.webp" alt="Dried copra" fill sizes="30vw" /></div></div></Reveal>
+        </div>
+      </section>
+
+      <section className="sec sec-sand">
+        <div className="wrap">
+          <Reveal className="sec-head"><p className="eyebrow">What we stand for</p><h2>Our <span className="grad">principles.</span></h2></Reveal>
+          <div className="vals">
+            {[
+              { i: Target, t: 'Consistency', x: 'Specifications you can plan around, lot after lot.' },
+              { i: ShieldCheck, t: 'Transparency', x: 'Test results and documents shared before you commit.' },
+              { i: Handshake, t: 'Partnership', x: 'Long-term relationships with growers, mills and buyers.' },
+              { i: Leaf, t: 'Responsibility', x: 'Turning agricultural by-products into valuable, sustainable products.' },
+            ].map((v, i) => (
+              <Reveal key={v.t} delay={i * 90} dir="zoom"><div className="val"><v.i size={30} /><h3>{v.t}</h3><p>{v.x}</p></div></Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap split">
+          <Reveal dir="left"><div className="wide-photo"><Image src="/photos/pks-loading.webp" alt="Container loading" fill sizes="50vw" /></div></Reveal>
+          <Reveal dir="right">
+            <p className="eyebrow">Why Reach</p>
+            <h2>A partner who <span className="grad">delivers.</span></h2>
+            <ul className="ticks">
+              <li>Direct origin sourcing in the Philippines</li>
+              <li>Lot-by-lot testing and certificates of analysis</li>
+              <li>Flexible packing — from 25 kg bags to 1 MT jumbo bags</li>
+              <li>Complete export documentation, handled for you</li>
+              <li>Responsive, straightforward communication</li>
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}

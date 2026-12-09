@@ -1,3 +1,33 @@
-import {Navigation,Footer} from '../components/Navigation';import Enquiry from '../components/Enquiry';import {company} from '@/lib/company';import {Mail,Phone,MapPin,MessageCircle} from 'lucide-react';
-export const metadata={title:'Product Enquiry | Reach Vietnam Company Limited'};
-export default function Contact(){return <main id="top"><Navigation light/><section className="page-heading wrap"><p className="eyebrow">LET’S TALK MATERIALS</p><h1>Your next possibility<br/><em>starts here.</em></h1><p>Tell us what you need. Start with your product, grade, quantity and destination.</p></section><section className="wrap contact-layout"><aside><h2>A better brief.<br/>A better starting point.</h2><p>Prepare your product enquiry and share it with your Reach Vietnam contact.</p><ol><li>Choose a product or ask for a recommendation.</li><li>Add your volume and destination.</li><li>Send it straight to our team.</li></ol><div className="contact-direct"><a href={'mailto:'+company.email}><Mail size={17}/> {company.email}</a><a href={'tel:'+company.phoneDial}><Phone size={17}/> {company.phoneDisplay}</a><a href={company.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> WhatsApp</a><span><MapPin size={17}/> {company.officeLabel}</span></div></aside><Enquiry/></section><Footer/></main>}
+import type { Metadata } from 'next';
+import { Mail, Phone, MapPin, MessageCircle, Clock } from 'lucide-react';
+import { company } from '@/lib/company';
+import PageHero from '../components/PageHero';
+import Reveal from '../components/Reveal';
+import EnquiryForm from '../components/EnquiryForm';
+
+export const metadata: Metadata = { title: 'Contact', description: 'Request a quote for PKS charcoal or copra from Reach Global Impex Inc.' };
+
+export default async function Contact({ searchParams }: { searchParams: Promise<{ product?: string }> }) {
+  const { product } = await searchParams;
+  const def = ['PKS Charcoal', 'Copra'].includes(product ?? '') ? product : '';
+  return (
+    <>
+      <PageHero eyebrow="Contact" title={<>Let’s start your <em>enquiry.</em></>} sub="Tell us the product, quantity and destination — we’ll respond with specifications and an indicative offer." image="/photos/sorting.webp" />
+      <section className="sec">
+        <div className="wrap contact-grid">
+          <Reveal dir="left"><EnquiryForm defaultProduct={def} /></Reveal>
+          <Reveal dir="right">
+            <div className="contact-card">
+              <h3>Reach Global Impex Inc.</h3>
+              <a href={`mailto:${company.email}`}><Mail size={20} /><span><b>Email</b>{company.email}</span></a>
+              <a href={`tel:${company.phone.dial}`}><Phone size={20} /><span><b>Phone</b>{company.phone.display}</span></a>
+              <a href={company.whatsapp}><MessageCircle size={20} /><span><b>WhatsApp</b>Chat with our team</span></a>
+              <div><MapPin size={20} /><span><b>Office</b>{company.address}</span></div>
+              <div><Clock size={20} /><span><b>Response time</b>Within one business day</span></div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

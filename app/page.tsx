@@ -1,79 +1,229 @@
-import {HomeHeader, HomeFooter} from './components/HomeBrand';
-import Directory from './components/Directory';
-import HomeHeroCarousel from './components/HomeHeroCarousel';
-import {HomeServes} from './components/HomeCredibility';
-import './homepage.css';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight, ArrowUpRight, ShieldCheck, FileCheck2, Microscope, Truck, Ship, Leaf, Globe, Sun, Scale } from 'lucide-react';
+import { products } from '@/lib/products';
+import Reveal from './components/Reveal';
+import CountUp from './components/CountUp';
+import Embers from './components/Embers';
+import PhilippinesMap from './components/PhilippinesMap';
+import Icon from './components/Icon';
+import CTA from './components/CTA';
 
-const stages = [
-  ['Send your spec', 'Product, grade, volume and destination. One message starts the quotation.'],
-  ['We confirm the grade', 'Published specification, certificate of analysis, and pack format matched to your order.'],
-  ['You get a shippable quote', 'Lead time, Incoterms and export documents fixed before you commit.'],
-] as const;
+const marquee = ['PKS Charcoal', 'Copra', 'Philippine origin', 'Graded to spec', 'Inspected pre-shipment', 'FOB · CFR · CIF', 'Shipped worldwide'];
+
+const chain = [
+  { icon: Leaf, title: 'Source at origin', text: 'Direct relationships with palm oil mills and coconut-growing communities across the islands.' },
+  { icon: Sun, title: 'Process & dry', text: 'Carbonising PKS and drying copra under controlled conditions for consistent quality.' },
+  { icon: Microscope, title: 'Test & grade', text: 'Moisture, ash, oil, FFA and calorific value checked lot by lot against your spec.' },
+  { icon: Truck, title: 'Pack & load', text: 'Labelled, moisture-proof bags, palletised or bulk, loaded and sealed under inspection.' },
+  { icon: Ship, title: 'Ship worldwide', text: 'Full export documents and freight support to your destination port.' },
+];
 
 export default function Home() {
-  return <main id="top" className="reach-home">
-    <HomeHeader/>
-    <HomeHeroCarousel/>
-
-    <p className="home-trust-strip">Specifications you can put in a contract — certificate of analysis on request, third-party pre-shipment inspection available.</p>
-
-    <section className="home-products-band">
-      <Directory/>
-    </section>
-
-    <HomeServes/>
-
-    <section className="home-about-band">
-      <div className="home-about-split">
-        <div className="home-about-copy">
-          <p className="home-pretitle">About Reach Vietnam</p>
-          <h2>A trusted trading partner, <em>from Vietnam to the world.</em></h2>
-          <p>Built on an established network across Vietnam&rsquo;s producers, international distribution and logistics partners — export-ready to any destination, quality confirmed on every order.</p>
-          <a className="home-text-link" href="/about">About our company</a>
-        </div>
-        <figure className="home-about-photo">
-          <img src="/images/vietnam-facility.webp" alt="Reach Vietnam warehouse facility with loaded pallets and a container truck being loaded" loading="lazy" decoding="async" width={1672} height={941}/>
-        </figure>
-      </div>
-    </section>
-
-    <section className="home-sourcing-band home-sourcing" id="sourcing" aria-labelledby="sourcing-heading">
-      <div className="home-frame">
-        <div className="home-section-intro">
-          <div>
-            <p className="home-pretitle">From enquiry to shipment</p>
-            <h2 id="sourcing-heading">How we work<br/><em>with buyers.</em></h2>
+  return (
+    <>
+      {/* HERO */}
+      <section className="hero">
+        <div className="hero-bg"><Image src="/photos/sorting.webp" alt="" fill priority sizes="100vw" /></div>
+        <div className="hero-shade" />
+        <Embers />
+        <div className="wrap hero-in">
+          <div className="hero-copy">
+            <p className="eyebrow hero-eyebrow"><span className="dot" /> Philippines · Export-ready</p>
+            <h1>From Philippine <em>groves</em> and mills to the world’s <em>furnaces</em> and presses.</h1>
+            <p className="hero-sub">Reach Global Impex Inc. exports two commodities and does them exceptionally well — <strong>PKS charcoal</strong> and <strong>copra</strong> — graded to specification and shipped to buyers worldwide.</p>
+            <div className="hero-btns">
+              <Link href="/contact" className="btn btn-brand">Request a quote <ArrowRight size={16} /></Link>
+              <Link href="/products" className="btn btn-ghost">Explore products</Link>
+            </div>
           </div>
-          <p>Two sectors, four product lines — Energy and Agri-Food, sourced to spec from Vietnam for importers, distributors and wholesalers.</p>
+          <div className="hero-cards">
+            {products.map((p, i) => (
+              <Link key={p.slug} href={`/products/${p.slug}`} className="hero-card" style={{ ['--i' as string]: i }}>
+                <span className="hero-card-k">{p.kicker}</span>
+                <strong>{p.name}</strong>
+                <span className="hero-card-go">View specs <ArrowUpRight size={15} /></span>
+              </Link>
+            ))}
+          </div>
         </div>
-        <ol className="home-steps">
-          {stages.map(([title, detail], i) => <li key={title}><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{detail}</p></li>)}
-        </ol>
-      </div>
-    </section>
+        <div className="scroll-cue" aria-hidden="true"><span /></div>
+      </section>
 
-    <section className="home-global" id="global-supply" aria-labelledby="supply-heading">
-      <div className="home-frame home-global-inner">
-        <div>
-          <p className="home-pretitle">Global supply</p>
-          <h2 id="supply-heading">From Vietnam<br/><em>to every corner of the world.</em></h2>
-          <p>Tell us your destination. We handle the packing, documentation and delivery terms to get it there — EUDR and Lacey Act compliant.</p>
-          <a className="home-btn home-btn--light" href="/global-supply">Explore export planning</a>
+      {/* MARQUEE */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...marquee, ...marquee, ...marquee].map((m, i) => (<span key={i}>{m}<i /></span>))}
         </div>
-        <figure className="home-global-photo">
-          <img src="/images/vietnam-port.webp" alt="Aerial view of a Vietnamese container port with ships, cranes and stacked export containers" loading="lazy" decoding="async" width={1448} height={1086}/>
-        </figure>
       </div>
-    </section>
 
-    <section className="home-enquiry-band" id="trade-enquiry" aria-labelledby="enquiry-heading">
-      <div className="home-frame home-enquiry-inner">
-        <p className="home-pretitle">Trade enquiries</p>
-        <div><h2 id="enquiry-heading">What are you <em>sourcing?</em></h2><p>Share your product, estimated volume and destination to start a quotation.</p></div>
-        <a className="home-btn home-btn--brass" href="/contact">Send a trade enquiry</a>
-      </div>
-    </section>
+      {/* TWO PRODUCTS */}
+      <section className="sec">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <p className="eyebrow">Our products</p>
+            <h2>Two products. <span className="grad">One obsession</span> with quality.</h2>
+            <p>We don’t spread thin. Specialising in just PKS charcoal and copra lets us control the whole chain — from origin to container.</p>
+          </Reveal>
+          <div className="duo">
+            <Reveal dir="left">
+              <Link href="/products/pks-charcoal" className="duo-card duo-pks">
+                <div className="duo-img"><Image src="/photos/pks-shells.webp" alt="PKS charcoal" fill sizes="(max-width:900px) 100vw, 50vw" /></div>
+                <div className="duo-body">
+                  <span className="tag">Energy &amp; carbon</span>
+                  <h3>PKS Charcoal</h3>
+                  <p>Dense, high-carbon charcoal from palm kernel shells for activated carbon, industrial fuel and BBQ.</p>
+                  <ul><li>6,500+ kcal/kg</li><li>Low ash</li><li>Low dust</li></ul>
+                  <span className="more">Specifications <ArrowRight size={16} /></span>
+                </div>
+              </Link>
+            </Reveal>
+            <Reveal dir="right" delay={120}>
+              <Link href="/products/copra" className="duo-card duo-copra">
+                <div className="duo-img"><Image src="/photos/copra-bag.webp" alt="Copra" fill sizes="(max-width:900px) 100vw, 50vw" /></div>
+                <div className="duo-body">
+                  <span className="tag">Agri-commodity</span>
+                  <h3>Copra</h3>
+                  <p>Milling-grade dried coconut kernel — the oil-rich base for coconut oil, oleochemicals and foods.</p>
+                  <ul><li>62%+ oil</li><li>≤ 6% moisture</li><li>Low FFA</li></ul>
+                  <span className="more">Specifications <ArrowRight size={16} /></span>
+                </div>
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
-    <HomeFooter/>
-  </main>;
+      {/* STATS */}
+      <section className="stats">
+        <div className="wrap stats-in">
+          {[
+            { n: 7641, s: '', l: 'islands of origin' },
+            { n: 2, s: '', l: 'specialist products' },
+            { n: 100, s: '%', l: 'Philippine-origin' },
+            { n: 24, s: 'h', l: 'quote turnaround', p: '≤ ' },
+          ].map((x, i) => (
+            <Reveal key={x.l} delay={i * 90} className="stat">
+              <strong><CountUp to={x.n} suffix={x.s} prefix={x.p} /></strong>
+              <span>{x.l}</span>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* CHAIN */}
+      <section className="sec sec-sand">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <p className="eyebrow">How we work</p>
+            <h2>From source to ship, <span className="grad">fully in hand.</span></h2>
+          </Reveal>
+          <ol className="chain">
+            {chain.map((c, i) => (
+              <Reveal key={c.title} delay={i * 100} className="chain-i">
+                <li>
+                  <span className="chain-n">0{i + 1}</span>
+                  <span className="chain-ic"><c.icon size={26} /></span>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* MAP */}
+      <section className="sec sec-dark mapsec" id="map">
+        <div className="wrap map-grid">
+          <Reveal dir="left" className="map-copy">
+            <p className="eyebrow">Made in the Philippines</p>
+            <h2>The world’s coconut country, <span className="grad">on your supply list.</span></h2>
+            <p>The Philippines is one of the world’s largest coconut producers and a leading exporter of copra and coconut products, while Mindanao’s oil-palm belt generates the palm kernel shells behind our PKS charcoal. We work across both.</p>
+            <ul className="legend">
+              <li><i className="lg lg-copra" /> Copra regions</li>
+              <li><i className="lg lg-pks" /> PKS regions</li>
+              <li><i className="lg lg-port" /> Export ports</li>
+            </ul>
+            <p className="fine">Indicative production belts and ports. Origin and loading port are confirmed per order.</p>
+            <Link href="/supply-chain" className="btn btn-brand">See our supply chain <ArrowRight size={16} /></Link>
+          </Reveal>
+          <Reveal dir="right" className="map-wrap"><PhilippinesMap /></Reveal>
+        </div>
+      </section>
+
+      {/* USES */}
+      <section className="sec">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <p className="eyebrow">Where it goes</p>
+            <h2>Built into industries <span className="grad">around the globe.</span></h2>
+          </Reveal>
+          <div className="uses-two">
+            {products.map((p, k) => (
+              <Reveal key={p.slug} delay={k * 120}>
+                <div className="uses-col">
+                  <h3><span style={{ background: p.accent }} />{p.name}</h3>
+                  <ul>
+                    {p.uses.map((u) => (
+                      <li key={u.title}><span className="use-ic"><Icon name={u.icon} size={20} /></span><div><strong>{u.title}</strong><p>{u.text}</p></div></li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* GALLERY */}
+      <section className="sec sec-sand">
+        <div className="wrap">
+          <Reveal className="sec-head">
+            <p className="eyebrow">Inside the operation</p>
+            <h2>Processing, packing and <span className="grad">port-side loading.</span></h2>
+          </Reveal>
+          <div className="mosaic">
+            {[
+              ['/photos/sorting.webp', 'Sorting & grading', 'm-a'],
+              ['/photos/pks-shells.webp', 'Palm kernel shells', 'm-b'],
+              ['/photos/copra-bag.webp', 'Dried copra', 'm-c'],
+              ['/photos/pks-loading.webp', 'PKS container loading', 'm-d'],
+              ['/photos/copra-loading.webp', 'Copra container loading', 'm-e'],
+            ].map(([src, cap, cls], i) => (
+              <Reveal key={src} delay={i * 70} dir="zoom" className={`m ${cls}`}>
+                <figure><Image src={src} alt={cap} fill sizes="(max-width:900px) 100vw, 33vw" /><figcaption>{cap}</figcaption></figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* QUALITY */}
+      <section className="sec">
+        <div className="wrap q-grid">
+          <Reveal dir="left">
+            <p className="eyebrow">Quality &amp; compliance</p>
+            <h2>Every lot tested. <span className="grad">Every shipment documented.</span></h2>
+            <p className="lead">Buyers should never have to guess what’s in the container. We sample, test and document every lot, and welcome independent inspection at loading.</p>
+            <Link href="/supply-chain#quality" className="btn btn-dark">Quality &amp; documents <ArrowRight size={16} /></Link>
+          </Reveal>
+          <div className="q-cards">
+            {[
+              { i: Scale, t: 'Lot testing', x: 'Moisture, ash, fixed carbon, CV, oil content and FFA.' },
+              { i: ShieldCheck, t: 'Independent inspection', x: 'Third-party surveyor of the buyer’s choice at loading.' },
+              { i: FileCheck2, t: 'Full documents', x: 'COA, origin, phytosanitary, fumigation, B/L, packing list.' },
+              { i: Globe, t: 'Global shipping', x: 'FOB, CFR and CIF to ports worldwide.' },
+            ].map((c, i) => (
+              <Reveal key={c.t} delay={i * 90} dir="zoom">
+                <div className="q-card"><c.i size={28} /><h4>{c.t}</h4><p>{c.x}</p></div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTA />
+    </>
+  );
 }

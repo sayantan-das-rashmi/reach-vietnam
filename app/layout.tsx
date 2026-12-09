@@ -1,24 +1,30 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import NavigationWarmup from "./components/NavigationWarmup";
+import type { Metadata } from 'next';
+import { Fraunces, Manrope } from 'next/font/google';
+import './globals.css';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import { site } from '@/lib/company';
+
+const display = Fraunces({ subsets: ['latin'], variable: '--font-display', axes: ['opsz'] });
+const body = Manrope({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
-  title: "Reach Vietnam | Vietnamese Commodities, Sourced to Spec and Shipped Worldwide",
-  description: "Reach Vietnam sources and exports charcoal, biomass fuel, tropical produce and spices from Vietnam across two sectors — Energy and Agri-Food — graded to specification, inspected pre-shipment, and export-ready to any destination.",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-  },
+  metadataBase: new URL(site.url),
+  openGraph: { siteName: 'Reach Global Impex Inc.', type: 'website', images: ['/photos/sorting.webp'] },
+  title: { default: 'Reach Global Impex Inc. | PKS Charcoal & Copra from the Philippines', template: '%s | Reach Global Impex Inc.' },
+  description:
+    'Reach Global Impex Inc. exports Philippine-origin PKS (palm kernel shell) charcoal and copra — graded to specification, inspected, and shipped to buyers worldwide.',
+  icons: { icon: '/favicon.png', apple: '/favicon.png' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">{children}<NavigationWarmup/></body>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
