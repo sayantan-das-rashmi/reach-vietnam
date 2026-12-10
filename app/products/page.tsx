@@ -7,12 +7,12 @@ import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import CTA from '../components/CTA';
 
-export const metadata: Metadata = { title: 'Products', description: 'PKS charcoal and copra — Philippine-origin commodities exported by Reach Global Impex Inc.' };
+export const metadata: Metadata = { title: 'Products', description: 'Coconut Shell Charcoal and copra — Philippine-origin commodities exported by Reach Global Impex Inc.' };
 
 export default function Products() {
   return (
     <>
-      <PageHero eyebrow="Products" title={<>Two products, <em>mastered.</em></>} sub="PKS charcoal and copra — each graded to specification and shipped to buyers around the world." image="/photos/sorting.webp" />
+      <PageHero eyebrow="Products" title={<>Two products, <em>mastered.</em></>} sub="Coconut Shell Charcoal and copra — each graded to specification and shipped to buyers around the world." image="/photos/sorting.png" />
       <section className="sec">
         <div className="wrap prod-list">
           {products.map((p, i) => (

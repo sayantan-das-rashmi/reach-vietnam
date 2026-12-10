@@ -42,7 +42,7 @@ export default function EnquiryForm({ defaultProduct = '' }: { defaultProduct?: 
         <label>Product
           <select name="Product" defaultValue={defaultProduct}>
             <option value="">Select a product</option>
-            <option>PKS Charcoal</option>
+            <option>Coconut Shell Charcoal</option>
             <option>Copra</option>
             <option>Both products</option>
           </select>

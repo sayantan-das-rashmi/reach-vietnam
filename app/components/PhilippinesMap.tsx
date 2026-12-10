@@ -44,16 +44,16 @@ for (let lat = LAT0; lat <= LAT1; lat += 0.17)
   for (let lon = LON0; lon <= LON1; lon += 0.17)
     if (islands.some((poly) => inside([lon, lat], poly))) dots.push({ x: px(lon), y: py(lat) });
 
-export type Spot = { name: string; lon: number; lat: number; kind: 'copra' | 'pks' | 'port'; dx?: number; dy?: number };
+export type Spot = { name: string; lon: number; lat: number; kind: 'copra' | 'charcoal' | 'port'; dx?: number; dy?: number };
 
 export const spots: Spot[] = [
   { name: 'Quezon & Bicol', lon: 122.6, lat: 13.8, kind: 'copra', dx: 14, dy: 16 },
   { name: 'Eastern Visayas', lon: 125.0, lat: 11.3, kind: 'copra', dx: 12, dy: -6 },
   { name: 'Davao Region', lon: 125.7, lat: 7.3, kind: 'copra', dx: 12, dy: 4 },
   { name: 'Zamboanga', lon: 122.5, lat: 7.6, kind: 'copra', dx: -12, dy: 2 },
-  { name: 'Caraga (Agusan)', lon: 125.8, lat: 8.7, kind: 'pks', dx: 12, dy: -4 },
-  { name: 'Palawan', lon: 118.7, lat: 9.5, kind: 'pks', dx: -12, dy: 0 },
-  { name: 'Sultan Kudarat', lon: 124.4, lat: 6.6, kind: 'pks', dx: -12, dy: 10 },
+  { name: 'Caraga (Agusan)', lon: 125.8, lat: 8.7, kind: 'charcoal', dx: 12, dy: -4 },
+  { name: 'Palawan', lon: 118.7, lat: 9.5, kind: 'charcoal', dx: -12, dy: 0 },
+  { name: 'Sultan Kudarat', lon: 124.4, lat: 6.6, kind: 'charcoal', dx: -12, dy: 10 },
   { name: 'Manila', lon: 120.98, lat: 14.6, kind: 'port', dx: -12, dy: 2 },
   { name: 'Cebu', lon: 123.9, lat: 10.3, kind: 'port', dx: -12, dy: 2 },
   { name: 'Cagayan de Oro', lon: 124.65, lat: 8.48, kind: 'port', dx: -12, dy: 2 },
@@ -61,7 +61,7 @@ export const spots: Spot[] = [
 
 export default function PhilippinesMap() {
   return (
-    <svg viewBox={`-60 -10 ${W + 120} ${H + 20}`} className="pmap" role="img" aria-label="Dot map of the Philippines showing copra and PKS sourcing regions and export ports">
+    <svg viewBox={`-60 -10 ${W + 120} ${H + 20}`} className="pmap" role="img" aria-label="Dot map of the Philippines showing copra and Coconut Shell Charcoal sourcing regions and export ports">
       <defs>
         <radialGradient id="pm-glow"><stop offset="0" stopColor="#29b46b" stopOpacity=".5" /><stop offset="1" stopColor="#29b46b" stopOpacity="0" /></radialGradient>
         <filter id="pm-f"><feGaussianBlur stdDeviation="1.2" /></filter>

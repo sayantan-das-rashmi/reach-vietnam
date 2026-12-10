@@ -10,10 +10,10 @@ const body = Manrope({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  openGraph: { siteName: 'Reach Global Impex Inc.', type: 'website', images: ['/photos/sorting.webp'] },
-  title: { default: 'Reach Global Impex Inc. | PKS Charcoal & Copra from the Philippines', template: '%s | Reach Global Impex Inc.' },
+  openGraph: { siteName: 'Reach Global Impex Inc.', type: 'website', images: ['/photos/sorting.png'] },
+  title: { default: 'Reach Global Impex Inc. | Coconut Shell Charcoal & Copra from the Philippines', template: '%s | Reach Global Impex Inc.' },
   description:
-    'Reach Global Impex Inc. exports Philippine-origin PKS (palm kernel shell) charcoal and copra — graded to specification, inspected, and shipped to buyers worldwide.',
+    'Reach Global Impex Inc. exports Philippine-origin Coconut Shell Charcoal and copra — graded to specification, inspected, and shipped to buyers worldwide.',
   icons: { icon: '/favicon.png', apple: '/favicon.png' },
 };
 

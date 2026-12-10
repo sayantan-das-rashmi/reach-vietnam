@@ -6,13 +6,13 @@ import Reveal from '../components/Reveal';
 import PhilippinesMap from '../components/PhilippinesMap';
 import CTA from '../components/CTA';
 
-export const metadata: Metadata = { title: 'Supply Chain', description: 'How Reach Global Impex sources, tests, packs and ships PKS charcoal and copra from the Philippines.' };
+export const metadata: Metadata = { title: 'Supply Chain', description: 'How Reach Global Impex sources, tests, packs and ships Coconut Shell Charcoal and copra from the Philippines.' };
 
 const stages = [
-  { img: '/photos/pks-shells.webp', t: 'Sourcing at origin', x: 'Palm kernel shells come from oil mills in Mindanao and Palawan; copra from coconut-growing provinces across Luzon, the Visayas and Mindanao. We build long-term supply relationships rather than buying spot.' },
-  { img: '/photos/sorting.webp', t: 'Processing', x: 'PKS is carbonised, cooled and screened under controlled conditions. Copra is dried to milling-grade moisture and cleaned of foreign matter.' },
+  { img: '/photos/coconut_shell_charcoal.png', t: 'Sourcing at origin', x: 'Coconut shells come from processing facilities across the islands; copra from coconut-growing provinces in Luzon, the Visayas and Mindanao. We build long-term supply relationships rather than buying spot.' },
+  { img: '/photos/sorting.png', t: 'Processing', x: 'Coconut shells are carbonised, cooled and screened under controlled conditions. Copra is dried to milling-grade moisture and cleaned of foreign matter.' },
   { img: '/photos/copra-bag.webp', t: 'Testing & packing', x: 'Samples are tested for moisture, ash, fixed carbon, calorific value, oil content and FFA. Passed lots are packed into labelled, moisture-proof bags.' },
-  { img: '/photos/pks-loading.webp', t: 'Loading', x: 'Containers are inspected, lined and loaded under supervision. Independent surveyors are welcome at stuffing.' },
+  { img: '/photos/coconut_shell_charcoal_loading.png', t: 'Loading', x: 'Containers are inspected, lined and loaded under supervision. Independent surveyors are welcome at stuffing.' },
   { img: '/photos/copra-loading.webp', t: 'Shipping', x: 'Booked with major lines from Manila, Cebu and Cagayan de Oro, with documents prepared for your port and customs.' },
 ];
 
@@ -41,10 +41,10 @@ export default function SupplyChain() {
           <Reveal dir="left" className="map-copy">
             <p className="eyebrow">Origin &amp; ports</p>
             <h2>An archipelago of <span className="grad">supply.</span></h2>
-            <p>Copra is grown across the country’s coconut belts, while PKS comes from the oil-palm regions of Mindanao and Palawan. Loading ports are chosen for the shortest, most reliable route to your destination.</p>
+            <p>Copra and the coconut shells behind our Coconut Shell Charcoal come from the country’s coconut belts. Loading ports are chosen for the shortest, most reliable route to your destination.</p>
             <ul className="legend">
               <li><i className="lg lg-copra" /> Copra regions</li>
-              <li><i className="lg lg-pks" /> PKS regions</li>
+              <li><i className="lg lg-pks" /> Coconut Shell Charcoal regions</li>
               <li><i className="lg lg-port" /> Export ports</li>
             </ul>
           </Reveal>
@@ -57,7 +57,7 @@ export default function SupplyChain() {
           <Reveal className="sec-head"><p className="eyebrow">Quality &amp; documents</p><h2>Confidence <span className="grad">in every container.</span></h2></Reveal>
           <div className="docs-grid">
             {[
-              { i: Microscope, t: 'Testing', l: ['Moisture & ash content', 'Fixed carbon & calorific value (PKS)', 'Oil content & FFA (copra)', 'Foreign matter & visual grading'] },
+              { i: Microscope, t: 'Testing', l: ['Moisture & ash content', 'Fixed carbon & calorific value (Coconut Shell Charcoal)', 'Oil content & FFA (copra)', 'Foreign matter & visual grading'] },
               { i: ShieldCheck, t: 'Inspection', l: ['Pre-shipment sampling', 'Independent surveyor welcome', 'Container condition checks', 'Sealed & photographed loading'] },
               { i: FileCheck2, t: 'Documents', l: ['Certificate of analysis', 'Certificate of origin', 'Phytosanitary & fumigation (copra)', 'Bill of lading & packing list'] },
               { i: Ship, t: 'Terms', l: ['FOB · CFR · CIF', 'Sea freight in 20′ / 40′ HC', 'L/C or T/T payment options', 'Flexible shipment scheduling'] },

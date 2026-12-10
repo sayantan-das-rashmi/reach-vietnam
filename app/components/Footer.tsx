@@ -14,7 +14,7 @@ export default function Footer() {
         </div>
         <div>
           <h4>Products</h4>
-          <Link href="/products/pks-charcoal">PKS Charcoal</Link>
+          <Link href="/products/coconut-shell-charcoal">Coconut Shell Charcoal</Link>
           <Link href="/products/copra">Copra</Link>
           <Link href="/supply-chain">Supply chain</Link>
         </div>

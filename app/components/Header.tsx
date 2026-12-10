@@ -7,7 +7,7 @@ import { nav } from '@/lib/company';
 
 const mobileLinks = [
   { href: '/', label: 'Home' },
-  { href: '/products/pks-charcoal', label: 'PKS Charcoal' },
+  { href: '/products/coconut-shell-charcoal', label: 'Coconut Shell Charcoal' },
   { href: '/products/copra', label: 'Copra' },
   { href: '/supply-chain', label: 'Supply Chain' },
   { href: '/about', label: 'About' },

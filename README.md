@@ -1,6 +1,6 @@
 # Reach Global Impex Inc.
 
-Marketing website for Reach Global Impex Inc. — Philippine-origin PKS charcoal and copra.
+Marketing website for Reach Global Impex Inc. — Philippine-origin Coconut Shell Charcoal and copra.
 
     pnpm install
     pnpm dev      # http://localhost:5173

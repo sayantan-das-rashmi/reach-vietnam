@@ -5,14 +5,14 @@ import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import EnquiryForm from '../components/EnquiryForm';
 
-export const metadata: Metadata = { title: 'Contact', description: 'Request a quote for PKS charcoal or copra from Reach Global Impex Inc.' };
+export const metadata: Metadata = { title: 'Contact', description: 'Request a quote for Coconut Shell Charcoal or copra from Reach Global Impex Inc.' };
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ product?: string }> }) {
   const { product } = await searchParams;
-  const def = ['PKS Charcoal', 'Copra'].includes(product ?? '') ? product : '';
+  const def = ['Coconut Shell Charcoal', 'Copra'].includes(product ?? '') ? product : '';
   return (
     <>
-      <PageHero eyebrow="Contact" title={<>Let’s start your <em>enquiry.</em></>} sub="Tell us the product, quantity and destination — we’ll respond with specifications and an indicative offer." image="/photos/sorting.webp" />
+      <PageHero eyebrow="Contact" title={<>Let’s start your <em>enquiry.</em></>} sub="Tell us the product, quantity and destination — we’ll respond with specifications and an indicative offer." image="/photos/sorting.png" />
       <section className="sec">
         <div className="wrap contact-grid">
           <Reveal dir="left"><EnquiryForm defaultProduct={def} /></Reveal>

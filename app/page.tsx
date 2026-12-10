@@ -9,11 +9,11 @@ import PhilippinesMap from './components/PhilippinesMap';
 import Icon from './components/Icon';
 import CTA from './components/CTA';
 
-const marquee = ['PKS Charcoal', 'Copra', 'Philippine origin', 'Graded to spec', 'Inspected pre-shipment', 'FOB · CFR · CIF', 'Shipped worldwide'];
+const marquee = ['Coconut Shell Charcoal', 'Copra', 'Philippine origin', 'Graded to spec', 'Inspected pre-shipment', 'FOB · CFR · CIF', 'Shipped worldwide'];
 
 const chain = [
-  { icon: Leaf, title: 'Source at origin', text: 'Direct relationships with palm oil mills and coconut-growing communities across the islands.' },
-  { icon: Sun, title: 'Process & dry', text: 'Carbonising PKS and drying copra under controlled conditions for consistent quality.' },
+  { icon: Leaf, title: 'Source at origin', text: 'Direct relationships with coconut processors and coconut-growing communities across the islands.' },
+  { icon: Sun, title: 'Process & dry', text: 'Carbonising coconut shells and drying copra under controlled conditions for consistent quality.' },
   { icon: Microscope, title: 'Test & grade', text: 'Moisture, ash, oil, FFA and calorific value checked lot by lot against your spec.' },
   { icon: Truck, title: 'Pack & load', text: 'Labelled, moisture-proof bags, palletised or bulk, loaded and sealed under inspection.' },
   { icon: Ship, title: 'Ship worldwide', text: 'Full export documents and freight support to your destination port.' },
@@ -24,14 +24,14 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="hero">
-        <div className="hero-bg"><Image src="/photos/sorting.webp" alt="" fill priority sizes="100vw" /></div>
+        <div className="hero-bg"><Image src="/photos/sorting.png" alt="" fill priority sizes="100vw" /></div>
         <div className="hero-shade" />
         <Embers />
         <div className="wrap hero-in">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span className="dot" /> Philippines · Export-ready</p>
             <h1>From Philippine <em>groves</em> and mills to the world’s <em>furnaces</em> and presses.</h1>
-            <p className="hero-sub">Reach Global Impex Inc. exports two commodities and does them exceptionally well — <strong>PKS charcoal</strong> and <strong>copra</strong> — graded to specification and shipped to buyers worldwide.</p>
+            <p className="hero-sub">Reach Global Impex Inc. exports two commodities and does them exceptionally well — <strong>Coconut Shell Charcoal</strong> and <strong>copra</strong> — graded to specification and shipped to buyers worldwide.</p>
             <div className="hero-btns">
               <Link href="/contact" className="btn btn-brand">Request a quote <ArrowRight size={16} /></Link>
               <Link href="/products" className="btn btn-ghost">Explore products</Link>
@@ -63,17 +63,17 @@ export default function Home() {
           <Reveal className="sec-head">
             <p className="eyebrow">Our products</p>
             <h2>Two products. <span className="grad">One obsession</span> with quality.</h2>
-            <p>We don’t spread thin. Specialising in just PKS charcoal and copra lets us control the whole chain — from origin to container.</p>
+            <p>We don’t spread thin. Specialising in just Coconut Shell Charcoal and copra lets us control the whole chain — from origin to container.</p>
           </Reveal>
           <div className="duo">
             <Reveal dir="left">
-              <Link href="/products/pks-charcoal" className="duo-card duo-pks">
-                <div className="duo-img"><Image src="/photos/pks-shells.webp" alt="PKS charcoal" fill sizes="(max-width:900px) 100vw, 50vw" /></div>
+              <Link href="/products/coconut-shell-charcoal" className="duo-card duo-pks">
+                <div className="duo-img"><Image src="/photos/coconut_shell_charcoal.png" alt="Coconut Shell Charcoal" fill sizes="(max-width:900px) 100vw, 50vw" /></div>
                 <div className="duo-body">
-                  <span className="tag">Energy &amp; carbon</span>
-                  <h3>PKS Charcoal</h3>
-                  <p>Dense, high-carbon charcoal from palm kernel shells for activated carbon, industrial fuel and BBQ.</p>
-                  <ul><li>6,500+ kcal/kg</li><li>Low ash</li><li>Low dust</li></ul>
+                  <span className="tag">Natural carbon</span>
+                  <h3>Coconut Shell Charcoal</h3>
+                  <p>High-carbon charcoal from mature coconut shells for activated carbon, industrial energy and premium charcoal products.</p>
+                  <ul><li>7,000+ kcal/kg</li><li>≤ 2% ash</li><li>≥ 75% carbon</li></ul>
                   <span className="more">Specifications <ArrowRight size={16} /></span>
                 </div>
               </Link>
@@ -139,10 +139,10 @@ export default function Home() {
           <Reveal dir="left" className="map-copy">
             <p className="eyebrow">Made in the Philippines</p>
             <h2>The world’s coconut country, <span className="grad">on your supply list.</span></h2>
-            <p>The Philippines is one of the world’s largest coconut producers and a leading exporter of copra and coconut products, while Mindanao’s oil-palm belt generates the palm kernel shells behind our PKS charcoal. We work across both.</p>
+            <p>The Philippines is one of the world’s largest coconut producers and a leading exporter of copra and coconut products. The shells from that harvest are the raw material behind our Coconut Shell Charcoal. We work across both.</p>
             <ul className="legend">
               <li><i className="lg lg-copra" /> Copra regions</li>
-              <li><i className="lg lg-pks" /> PKS regions</li>
+              <li><i className="lg lg-pks" /> Coconut Shell Charcoal regions</li>
               <li><i className="lg lg-port" /> Export ports</li>
             </ul>
             <p className="fine">Indicative production belts and ports. Origin and loading port are confirmed per order.</p>
@@ -185,10 +185,10 @@ export default function Home() {
           </Reveal>
           <div className="mosaic">
             {[
-              ['/photos/sorting.webp', 'Sorting & grading', 'm-a'],
-              ['/photos/pks-shells.webp', 'Palm kernel shells', 'm-b'],
+              ['/photos/sorting.png', 'Sorting & grading', 'm-a'],
+              ['/photos/coconut_shell_charcoal.png', 'Coconut Shell Charcoal', 'm-b'],
               ['/photos/copra-bag.webp', 'Dried copra', 'm-c'],
-              ['/photos/pks-loading.webp', 'PKS container loading', 'm-d'],
+              ['/photos/coconut_shell_charcoal_loading.png', 'Coconut Shell Charcoal loading', 'm-d'],
               ['/photos/copra-loading.webp', 'Copra container loading', 'm-e'],
             ].map(([src, cap, cls], i) => (
               <Reveal key={src} delay={i * 70} dir="zoom" className={`m ${cls}`}>

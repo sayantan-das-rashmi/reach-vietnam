@@ -1,5 +1,5 @@
 export type Product = {
-  slug: 'pks-charcoal' | 'copra';
+  slug: 'coconut-shell-charcoal' | 'copra';
   name: string;
   short: string;
   kicker: string;
@@ -17,57 +17,127 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: 'pks-charcoal',
-    name: 'PKS Charcoal',
-    short: 'Palm Kernel Shell Charcoal',
-    kicker: 'Energy & carbon',
+    slug: 'coconut-shell-charcoal',
+    name: 'Coconut Shell Charcoal',
+    short: 'Premium Coconut Shell Charcoal',
+    kicker: 'Natural carbon & sustainable energy',
     summary:
-      'Dense, high-carbon charcoal carbonised from palm kernel shells — a clean, consistent feedstock for activated carbon, industrial fuel and BBQ.',
+      'From discarded coconut shells to a valuable source of carbon. Our coconut shell charcoal combines high carbon content, low ash and excellent thermal performance, making it a versatile raw material for activated carbon, industrial energy and premium charcoal products.',
     lead:
-      'Palm kernel shells are collected from Philippine palm oil mills, carbonised under controlled conditions and screened to size. The result is a hard, low-ash charcoal with a high calorific value and very little dust.',
-    photo: '/photos/pks-shells.webp',
+      'The humble coconut shell holds remarkable potential. Through carefully controlled carbonisation, mature coconut shells are transformed into a dense, durable and carbon-rich material. Its natural hardness, low ash content and distinctive porous structure make coconut shell charcoal a preferred choice for industries where performance, purity and consistency matter.',
+    photo: '/photos/coconut_shell_charcoal.png',
     accent: '#ff7a1a',
     facts: [
-      { value: '6,500+', label: 'kcal/kg typical GCV' },
-      { value: '≤ 8%', label: 'ash content' },
-      { value: '≥ 70%', label: 'fixed carbon' },
-      { value: '≤ 8%', label: 'moisture' },
+      { value: '7,000+', label: 'kcal/kg typical GCV' },
+      { value: '≤ 2%', label: 'ash content' },
+      { value: '≥ 75%', label: 'fixed carbon' },
+      { value: '< 10%', label: 'moisture' },
     ],
     specs: [
-      ['Raw material', 'Palm kernel shell (Elaeis guineensis), Philippine origin'],
-      ['Fixed carbon', '70% min (typical 72–80%)'],
-      ['Ash content', '8% max (typical 4–7%)'],
-      ['Volatile matter', '22% max'],
-      ['Moisture', '8% max'],
-      ['Calorific value (GCV)', '6,500 kcal/kg min'],
-      ['Size options', '3–8 mm · 8–15 mm · 15–25 mm · custom screening'],
-      ['Appearance', 'Black, hard, glossy fracture, low dust'],
+      ['Raw material', 'Mature coconut shells (Cocos nucifera)'],
+      ['Fixed carbon', '75% min (typical 80–85%)'],
+      ['Ash content', '2% max'],
+      ['Volatile matter', '15% max'],
+      ['Moisture', 'Less than 10%'],
+      ['Calorific value (GCV)', 'Approximately 7,000–7,500 kcal/kg, dry basis'],
+      ['Foreign matter', '0.5% max'],
+      ['Size options', '3–8 mm · 8–15 mm · 15–25 mm · Natural shell pieces · Custom screening'],
+      ['Appearance', 'Natural black, hard texture, shiny fracture surface'],
       ['Documents', 'Certificate of analysis · Certificate of origin · Packing list · B/L'],
     ],
     forms: [
-      { title: 'Granular 3–8 mm', text: 'Fine grade for activated-carbon feedstock and filtration media.' },
-      { title: 'Medium 8–15 mm', text: 'All-round grade for industrial burners, blends and briquette binders.' },
-      { title: 'Lump 15–25 mm', text: 'Coarse lump for BBQ, metallurgy and high-temperature furnaces.' },
+      {
+        title: 'Granular 3–8 mm',
+        text: 'Finely screened charcoal suited to activated carbon manufacturing, carbon processing and specialised industrial applications.'
+      },
+      {
+        title: 'Medium 8–15 mm',
+        text: 'A versatile grade offering a balance of particle uniformity and handling efficiency for industrial processing and charcoal formulations.'
+      },
+      {
+        title: 'Coarse 15–25 mm',
+        text: 'Larger charcoal particles suitable for industrial heating, carbon conversion and high-temperature applications.'
+      },
+      {
+        title: 'Natural shell pieces',
+        text: 'Carbonised coconut shells retaining their original curved structure, ideal for further crushing, processing and premium charcoal production.'
+      },
     ],
     uses: [
-      { icon: 'filter', title: 'Activated carbon', text: 'A hard, micro-porous precursor prized for water, air and gold-recovery carbon.' },
-      { icon: 'flame', title: 'Industrial fuel', text: 'High energy density for kilns, boilers and furnaces with low smoke.' },
-      { icon: 'grill', title: 'BBQ & briquettes', text: 'Clean-burning base for premium BBQ and shisha charcoal blends.' },
-      { icon: 'factory', title: 'Metallurgy', text: 'A carbon source and reductant for smelting and foundry operations.' },
-      { icon: 'sprout', title: 'Biochar & soil', text: 'Stable carbon for soil conditioning and carbon-removal programmes.' },
+      {
+        icon: 'filter',
+        title: 'Activated carbon',
+        text: 'A naturally carbon-rich precursor for manufacturing high-performance activated carbon used in water purification, air treatment and industrial filtration.'
+      },
+      {
+        icon: 'flame',
+        title: 'Industrial energy',
+        text: 'An alternative biomass-derived fuel with high calorific value and low ash generation, suitable for boilers, kilns and industrial heating systems.'
+      },
+      {
+        icon: 'grill',
+        title: 'BBQ charcoal',
+        text: 'A preferred raw material for premium barbecue briquettes, valued for its consistent heat, extended burning time and low ash residue.'
+      },
+      {
+        icon: 'layers',
+        title: 'Shisha charcoal',
+        text: 'A high-quality carbon base for manufacturing premium hookah charcoal cubes and briquettes with controlled burning characteristics.'
+      },
+      {
+        icon: 'factory',
+        title: 'Metallurgy',
+        text: 'A biomass-derived carbon source for selected metal processing, foundry and high-temperature industrial applications.'
+      },
+      {
+        icon: 'gem',
+        title: 'Gold recovery',
+        text: 'An essential precursor for specialised activated carbon used in gold extraction and precious metal recovery processes.'
+      },
     ],
     steps: [
-      { title: 'Collect', text: 'Palm kernel shells are sourced from oil mills and checked for stones and fibre.' },
-      { title: 'Dry', text: 'Shells are air-dried so carbonisation is even and yield stays high.' },
-      { title: 'Carbonise', text: 'Controlled low-oxygen burn drives off volatiles and locks in carbon.' },
-      { title: 'Cool & screen', text: 'Charcoal is cooled in sealed chambers, then screened to your size range.' },
-      { title: 'Test & pack', text: 'Lot is sampled, analysed and packed in labelled, moisture-proof bags.' },
+      {
+        title: 'Source',
+        text: 'Mature coconut shells are collected from coconut processing facilities, giving a valuable second life to an agricultural by-product.'
+      },
+      {
+        title: 'Prepare & dry',
+        text: 'The shells are cleaned, sorted and dried to reduce moisture and remove unwanted fibre and impurities before carbonisation.'
+      },
+      {
+        title: 'Carbonise',
+        text: 'The prepared shells undergo controlled thermal treatment in a limited-oxygen environment, transforming organic material into carbon-rich charcoal.'
+      },
+      {
+        title: 'Cool & stabilise',
+        text: 'Freshly carbonised shells are cooled under controlled conditions to minimise oxidation and preserve their structural integrity.'
+      },
+      {
+        title: 'Grade & screen',
+        text: 'The charcoal is sorted and screened into specified particle sizes, ensuring suitability for different industrial requirements.'
+      },
+      {
+        title: 'Inspect & pack',
+        text: 'Each production lot is checked against agreed quality parameters and packed according to customer specifications and shipment requirements.'
+      },
     ],
     packing: [
-      { title: '25 kg PP bags', text: 'Palletised and stretch-wrapped for retail or blending lines.' },
-      { title: '50 kg PP bags', text: 'Double-stitched, moisture-lined, loaded by hand or by pallet.' },
-      { title: '1 MT jumbo bags', text: 'Bulk bags with liner for industrial buyers and port handling.' },
-      { title: 'Container loads', text: 'Approx. 10–12 MT per 20′ and 22–25 MT per 40′ HC, depending on size and packing.' },
+      {
+        title: '25 kg PP bags',
+        text: 'Convenient packaging for smaller production facilities, distributors and specialised charcoal processors.'
+      },
+      {
+        title: '50 kg PP bags',
+        text: 'Heavy-duty woven polypropylene bags designed for efficient handling, storage and bulk distribution.'
+      },
+      {
+        title: '1 MT jumbo bags',
+        text: 'Large-capacity bulk packaging for industrial manufacturers requiring efficient material handling and reduced packaging waste.'
+      },
+      {
+        title: 'Container loads',
+        text: 'Export-ready shipments with loading quantities optimised according to particle size, bulk density, packaging and container configuration.'
+      },
     ],
   },
   {

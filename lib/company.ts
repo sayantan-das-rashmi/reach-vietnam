@@ -2,7 +2,7 @@
 export const company = {
   name: 'Reach Global Impex Inc.',
   short: 'Reach Global Impex',
-  tagline: 'Philippine-origin PKS charcoal and copra, exported worldwide.',
+  tagline: 'Philippine-origin Coconut Shell Charcoal and copra, exported worldwide.',
   email: 'info@reachglobalimpex.com', // placeholder
   phone: { display: '+63 000 000 0000', dial: '+630000000000' }, // placeholder
   whatsapp: 'https://wa.me/630000000000', // placeholder
@@ -15,7 +15,7 @@ export const nav = [
     href: '/products',
     label: 'Products',
     children: [
-      { href: '/products/pks-charcoal', label: 'PKS Charcoal' },
+      { href: '/products/coconut-shell-charcoal', label: 'Coconut Shell Charcoal' },
       { href: '/products/copra', label: 'Copra' },
     ],
   },

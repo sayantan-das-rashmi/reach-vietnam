@@ -218,8 +218,8 @@ html.nav-lock, html.nav-lock body { overflow: hidden; }
 .pm-mark { stroke: #fff; stroke-width: 2px; }
 .pm-copra .pm-mark { fill: var(--yellow); }
 .pm-copra .pm-pulse { fill: rgba(230, 198, 25, 0.35); }
-.pm-pks .pm-mark { fill: var(--ember); }
-.pm-pks .pm-pulse { fill: rgba(255, 122, 26, 0.35); }
+.pm-charcoal .pm-mark { fill: var(--ember); }
+.pm-charcoal .pm-pulse { fill: rgba(255, 122, 26, 0.35); }
 .pm-port .pm-mark { fill: var(--cyan); }
 .pm-pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
 .legend { display: flex; flex-wrap: wrap; gap: 22px; margin: 24px 0; font-weight: 600; }

@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <section className={`phero prod-hero ${isCopra ? 'is-copra' : 'is-pks'}`}>
-        <div className="phero-bg" style={{ backgroundImage: `url(${isCopra ? '/photos/copra-loading.webp' : '/photos/pks-loading.webp'})` }} />
+        <div className="phero-bg" style={{ backgroundImage: `url(${isCopra ? '/photos/copra-loading.webp' : '/photos/coconut_shell_charcoal.png'})` }} />
         <div className="phero-shade" />
         {!isCopra && <Embers n={20} />}
         <div className="wrap prod-hero-in">
@@ -89,7 +89,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="wrap">
           <Reveal className="sec-head">
             <p className="eyebrow">How it’s made</p>
-            <h2>From {isCopra ? 'the grove' : 'the mill'} to <span className="grad">your container.</span></h2>
+            <h2>From {isCopra ? 'the grove' : 'the shell'} to <span className="grad">your container.</span></h2>
           </Reveal>
           <ol className="steps">
             {p.steps.map((s, i) => (

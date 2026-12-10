@@ -5,22 +5,22 @@ import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import CTA from '../components/CTA';
 
-export const metadata: Metadata = { title: 'About', description: 'Reach Global Impex Inc. — a Philippines-based exporter focused on PKS charcoal and copra.' };
+export const metadata: Metadata = { title: 'About', description: 'Reach Global Impex Inc. — a Philippines-based exporter focused on Coconut Shell Charcoal and copra.' };
 
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title={<>Focused on <em>two</em> products. Reaching the <em>whole world.</em></>} sub="Reach Global Impex Inc. is a Philippines-based exporter built around PKS charcoal and copra." image="/photos/sorting.webp" />
+      <PageHero eyebrow="About us" title={<>Focused on <em>two</em> products. Reaching the <em>whole world.</em></>} sub="Reach Global Impex Inc. is a Philippines-based exporter built around Coconut Shell Charcoal and copra." image="/photos/sorting.png" />
 
       <section className="sec">
         <div className="wrap split">
           <Reveal dir="left">
             <p className="eyebrow">Our story</p>
             <h2>Specialists, <span className="grad">not generalists.</span></h2>
-            <p className="lead">We chose to do two things well. Palm kernel shell charcoal and copra are both rooted in Philippine agriculture, both in steady global demand, and both reward a supplier that knows exactly what’s in every bag.</p>
+            <p className="lead">We chose to do two things well. Coconut Shell Charcoal and copra are both rooted in Philippine agriculture, both in steady global demand, and both reward a supplier that knows exactly what’s in every bag.</p>
             <p>That focus lets us build deep relationships at origin, tune our processing and grading to each product, and give buyers the consistency they need to plan production months ahead.</p>
           </Reveal>
-          <Reveal dir="right"><div className="about-visual"><div className="av-a"><Image src="/photos/pks-shells.webp" alt="Palm kernel shells" fill sizes="30vw" /></div><div className="av-b"><Image src="/photos/copra-bag.webp" alt="Dried copra" fill sizes="30vw" /></div></div></Reveal>
+          <Reveal dir="right"><div className="about-visual"><div className="av-a"><Image src="/photos/coconut_shell_charcoal.png" alt="Coconut Shell Charcoal" fill sizes="30vw" /></div><div className="av-b"><Image src="/photos/copra-bag.webp" alt="Dried copra" fill sizes="30vw" /></div></div></Reveal>
         </div>
       </section>
 
@@ -42,7 +42,7 @@ export default function About() {
 
       <section className="sec">
         <div className="wrap split">
-          <Reveal dir="left"><div className="wide-photo"><Image src="/photos/pks-loading.webp" alt="Container loading" fill sizes="50vw" /></div></Reveal>
+          <Reveal dir="left"><div className="wide-photo"><Image src="/photos/coconut_shell_charcoal_loading.png" alt="Container loading" fill sizes="50vw" /></div></Reveal>
           <Reveal dir="right">
             <p className="eyebrow">Why Reach</p>
             <h2>A partner who <span className="grad">delivers.</span></h2>
