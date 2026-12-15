@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import ContextMenuGuard from './components/ContextMenuGuard';
 import { site } from '@/lib/company';
 
 const display = Fraunces({ subsets: ['latin'], variable: '--font-display', axes: ['opsz'] });
@@ -21,8 +22,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <ContextMenuGuard />
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>

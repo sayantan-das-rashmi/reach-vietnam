@@ -16,10 +16,10 @@ export default function Products() {
       <section className="sec">
         <div className="wrap prod-list">
           {products.map((p, i) => (
-            <Reveal key={p.slug} dir={i % 2 ? 'right' : 'left'}>
+            <Reveal key={p.slug}>
               <article className={`prod-row ${i % 2 ? 'rev' : ''}`}>
                 <Link href={`/products/${p.slug}`} className="prod-row-img">
-                  <Image src={p.photo} alt={p.name} fill sizes="(max-width:900px) 100vw, 50vw" />
+                  <Image src={p.photo} alt={p.photoAlt} fill sizes="(max-width:900px) 100vw, 50vw" />
                 </Link>
                 <div>
                   <span className="tag">{p.kicker}</span>

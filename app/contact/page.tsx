@@ -15,8 +15,8 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
       <PageHero eyebrow="Contact" title={<>Let’s start your <em>enquiry.</em></>} sub="Tell us the product, quantity and destination — we’ll respond with specifications and an indicative offer." image="/photos/sorting.png" />
       <section className="sec">
         <div className="wrap contact-grid">
-          <Reveal dir="left"><EnquiryForm defaultProduct={def} /></Reveal>
-          <Reveal dir="right">
+          <Reveal><EnquiryForm defaultProduct={def} /></Reveal>
+          <Reveal>
             <div className="contact-card">
               <h3>Reach Global Impex Inc.</h3>
               <a href={`mailto:${company.email}`}><Mail size={20} /><span><b>Email</b>{company.email}</span></a>

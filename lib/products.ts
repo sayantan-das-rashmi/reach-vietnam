@@ -1,3 +1,8 @@
+export const copraDryingPhoto = {
+  src: '/photos/copra-drying.webp',
+  alt: 'Split coconuts drying on a wooden rack in an open-sided shed',
+} as const;
+
 export type Product = {
   slug: 'coconut-shell-charcoal' | 'copra';
   name: string;
@@ -6,11 +11,12 @@ export type Product = {
   summary: string;
   lead: string;
   photo: string;
+  photoAlt: string;
   accent: string;
   facts: { value: string; label: string }[];
   specs: [string, string][];
   forms: { title: string; text: string }[];
-  uses: { title: string; text: string; icon: string }[];
+  uses: { title: string; text: string; icon: string; shortText?: string }[];
   steps: { title: string; text: string }[];
   packing: { title: string; text: string }[];
 };
@@ -26,7 +32,8 @@ export const products: Product[] = [
     lead:
       'The humble coconut shell holds remarkable potential. Through carefully controlled carbonisation, mature coconut shells are transformed into a dense, durable and carbon-rich material. Its natural hardness, low ash content and distinctive porous structure make coconut shell charcoal a preferred choice for industries where performance, purity and consistency matter.',
     photo: '/photos/coconut_shell_charcoal.png',
-    accent: '#ff7a1a',
+    photoAlt: 'Coconut shell charcoal',
+    accent: 'var(--cyan)',
     facts: [
       { value: '7,000+', label: 'kcal/kg typical GCV' },
       { value: '≤ 2%', label: 'ash content' },
@@ -67,31 +74,37 @@ export const products: Product[] = [
       {
         icon: 'filter',
         title: 'Activated carbon',
+        shortText: 'Feedstock for water and air filtration.',
         text: 'A naturally carbon-rich precursor for manufacturing high-performance activated carbon used in water purification, air treatment and industrial filtration.'
       },
       {
         icon: 'flame',
         title: 'Industrial energy',
+        shortText: 'Low-ash fuel for boilers, kilns, and industrial heating.',
         text: 'An alternative biomass-derived fuel with high calorific value and low ash generation, suitable for boilers, kilns and industrial heating systems.'
       },
       {
         icon: 'grill',
         title: 'BBQ charcoal',
+        shortText: 'Briquettes that burn steadily and leave little ash.',
         text: 'A preferred raw material for premium barbecue briquettes, valued for its consistent heat, extended burning time and low ash residue.'
       },
       {
         icon: 'layers',
         title: 'Shisha charcoal',
+        shortText: 'A base for hookah cubes and briquettes.',
         text: 'A high-quality carbon base for manufacturing premium hookah charcoal cubes and briquettes with controlled burning characteristics.'
       },
       {
         icon: 'factory',
         title: 'Metallurgy',
+        shortText: 'A carbon source for foundries and metal processing.',
         text: 'A biomass-derived carbon source for selected metal processing, foundry and high-temperature industrial applications.'
       },
       {
         icon: 'gem',
         title: 'Gold recovery',
+        shortText: 'Feedstock for activated carbon used in gold extraction.',
         text: 'An essential precursor for specialised activated carbon used in gold extraction and precious metal recovery processes.'
       },
     ],
@@ -149,8 +162,9 @@ export const products: Product[] = [
       'Sun- and hot-air-dried coconut kernel from Philippine groves — the oil-rich raw material behind coconut oil, soaps, foods and oleochemicals.',
     lead:
       'Copra is the dried meat of mature coconuts. We source milling-grade copra from Philippine coconut-growing provinces, graded for moisture, oil content and free fatty acids, and shipped under the right documentation for your destination.',
-    photo: '/photos/copra-bag.webp',
-    accent: '#e6c619',
+    photo: copraDryingPhoto.src,
+    photoAlt: copraDryingPhoto.alt,
+    accent: 'var(--logo-green)',
     facts: [
       { value: '62%+', label: 'oil content' },
       { value: '≤ 6%', label: 'moisture' },

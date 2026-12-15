@@ -10,7 +10,7 @@ export default function Footer() {
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-light.png" alt="Reach Global Impex Inc." className="ftr-logo" width={1329} height={283} />
-          <p className="ftr-about">{company.tagline} Two products, one focus — sourced at origin, graded to spec and shipped to your port.</p>
+          <p className="ftr-about">{company.tagline}</p>
         </div>
         <div>
           <h4>Products</h4>

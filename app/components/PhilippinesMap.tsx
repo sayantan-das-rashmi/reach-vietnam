@@ -59,24 +59,44 @@ export const spots: Spot[] = [
   { name: 'Cagayan de Oro', lon: 124.65, lat: 8.48, kind: 'port', dx: -12, dy: 2 },
 ];
 
+const sourcingConnections = (['copra', 'charcoal'] as const).map((kind) => ({
+  kind,
+  points: spots
+    .filter((spot) => spot.kind === kind)
+    .sort((a, b) => b.lat - a.lat)
+    .map(({ lon, lat }) => [px(lon), py(lat)].join(','))
+    .join(' '),
+}));
+
 export default function PhilippinesMap() {
   return (
-    <svg viewBox={`-60 -10 ${W + 120} ${H + 20}`} className="pmap" role="img" aria-label="Dot map of the Philippines showing copra and Coconut Shell Charcoal sourcing regions and export ports">
-      <defs>
-        <radialGradient id="pm-glow"><stop offset="0" stopColor="#29b46b" stopOpacity=".5" /><stop offset="1" stopColor="#29b46b" stopOpacity="0" /></radialGradient>
-        <filter id="pm-f"><feGaussianBlur stdDeviation="1.2" /></filter>
-      </defs>
-      <g>
+    <svg viewBox={`-60 -10 ${W + 120} ${H + 20}`} className="pmap" role="img" aria-label="Map of the Philippines showing copra and Coconut Shell Charcoal sourcing regions and export ports">
+      {/* Relief is sampled in the same longitude and latitude bounds as the markers. */}
+      <image
+        href="/philippines-relief.webp"
+        width={W}
+        height={H}
+        preserveAspectRatio="none"
+        className="pm-land"
+        aria-hidden="true"
+      />
+      <g className="pm-dots" aria-hidden="true">
         {dots.map((d, i) => (<circle key={i} cx={d.x} cy={d.y} r="2.2" className="pm-dot" style={{ animationDelay: `${(i % 40) * 60}ms` }} />))}
+      </g>
+      <g aria-hidden="true">
+        {sourcingConnections.map(({ kind, points }) => (
+          <polyline key={kind} className={`pm-connection pm-${kind}`} points={points} pathLength={100} />
+        ))}
       </g>
       {spots.map((s) => {
         const x = px(s.lon), y = py(s.lat);
         const left = (s.dx ?? 12) < 0;
         return (
           <g key={s.name} className={`pm-spot pm-${s.kind}`}>
+            <circle cx={x} cy={y} r="16" className="pm-highlight-ring" />
             {s.kind !== 'port' && <circle cx={x} cy={y} r="14" className="pm-pulse" />}
-            {s.kind === 'port' ? <rect x={x - 5} y={y - 5} width="10" height="10" rx="2" transform={`rotate(45 ${x} ${y})`} className="pm-mark" /> : <circle cx={x} cy={y} r="6" className="pm-mark" />}
-            <text x={x + (s.dx ?? 12) + (left ? -2 : 2)} y={y + (s.dy ?? 0) + 4} textAnchor={left ? 'end' : 'start'} className="pm-label">{s.name}</text>
+            {s.kind === 'port' ? <rect x={x - 6.5} y={y - 6.5} width="13" height="13" rx="2" transform={`rotate(45 ${x} ${y})`} className="pm-mark" /> : <circle cx={x} cy={y} r="8" className="pm-mark" />}
+            <text x={x + (s.dx ?? 12) + (left ? -5 : 5)} y={y + (s.dy ?? 0) + 4} textAnchor={left ? 'end' : 'start'} className="pm-label">{s.name}</text>
           </g>
         );
       })}

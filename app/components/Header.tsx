@@ -7,6 +7,7 @@ import { nav } from '@/lib/company';
 
 const mobileLinks = [
   { href: '/', label: 'Home' },
+  { href: '/products', label: 'All products' },
   { href: '/products/coconut-shell-charcoal', label: 'Coconut Shell Charcoal' },
   { href: '/products/copra', label: 'Copra' },
   { href: '/supply-chain', label: 'Supply Chain' },
@@ -21,17 +22,7 @@ function linkOn(path: string, href: string) {
 
 export default function Header() {
   const path = usePathname();
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const f = () => setSolid(window.scrollY > 30);
-    f();
-    window.addEventListener('scroll', f, { passive: true });
-    return () => window.removeEventListener('scroll', f);
-  }, []);
-
-  useEffect(() => { setOpen(false); }, [path]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('nav-lock', open);
@@ -51,13 +42,12 @@ export default function Header() {
     };
   }, [open]);
 
-  const light = solid || open;
   return (
-    <header className={`hdr ${light ? 'hdr-solid' : ''} ${open ? 'hdr-open' : ''}`}>
+    <header className={`hdr ${open ? 'hdr-open' : ''}`}>
       <div className="hdr-in">
-        <Link href="/" className="hdr-logo" aria-label="Reach Global Impex Inc. — home">
+        <Link href="/" className="hdr-logo" onClick={() => setOpen(false)} aria-label="Reach Global Impex Inc. — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={light ? '/logo.png' : '/logo-light.png'} alt="Reach Global Impex Inc." width={1329} height={283} />
+          <img src="/logo.png" alt="Reach Global Impex Inc." width={1329} height={283} />
         </Link>
         <nav className="hdr-nav" aria-label="Main">
           {nav.map((n) =>
@@ -69,7 +59,7 @@ export default function Header() {
                 </div>
               </div>
             ) : (
-              <Link key={n.href} href={n.href} className={path === n.href ? 'on' : ''}>{n.label}</Link>
+              <Link key={n.href} href={n.href} aria-current={path === n.href ? 'page' : undefined} className={path === n.href ? 'on' : ''}>{n.label}</Link>
             ),
           )}
         </nav>
@@ -95,7 +85,7 @@ export default function Header() {
       />
       <nav id="mobile-nav" className={`hdr-mobile${open ? ' is-open' : ''}`} aria-label="Mobile" aria-hidden={!open} inert={!open}>
         {mobileLinks.map((l) => (
-          <Link key={l.href} href={l.href} className={linkOn(path, l.href) ? 'on' : ''} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{l.label}</Link>
+          <Link key={l.href} href={l.href} aria-current={path === l.href ? 'page' : undefined} className={linkOn(path, l.href) ? 'on' : ''} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
         <Link href="/contact" className="btn btn-brand" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Request a quote <ArrowRight size={16} /></Link>
       </nav>

@@ -1,24 +1,41 @@
 'use client';
+
 import { useEffect, useRef, useState } from 'react';
 
-export default function CountUp({ to, prefix = '', suffix = '', duration = 1600 }: { to: number; prefix?: string; suffix?: string; duration?: number }) {
+export default function CountUp({ to, prefix = '', suffix = '', duration = 1600 }: {
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(0);
+  const [value, setValue] = useState<number | null>(null);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const run = () => {
-      const t0 = performance.now();
-      const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / duration);
-        setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(tick);
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration);
+        setValue(Math.round(to * (1 - (1 - progress) ** 3)));
+        if (progress < 1) frame = requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [to, duration]);
-  return <span ref={ref}>{prefix}{n.toLocaleString('en-US')}{suffix}</span>;
+  }, [duration, to]);
+
+  const formatted = (n: number) => prefix + n.toLocaleString('en-US') + suffix;
+  return <span ref={ref} aria-label={formatted(to)}><span aria-hidden="true">{formatted(value ?? to)}</span></span>;
 }

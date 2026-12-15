@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Package, Download } from 'lucide-react';
 import { products, getProduct } from '@/lib/products';
 import Reveal from '../../components/Reveal';
-import Embers from '../../components/Embers';
 import Icon from '../../components/Icon';
 import CTA from '../../components/CTA';
 
@@ -25,13 +24,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <section className={`phero prod-hero ${isCopra ? 'is-copra' : 'is-pks'}`}>
-        <div className="phero-bg" style={{ backgroundImage: `url(${isCopra ? '/photos/copra-loading.webp' : '/photos/coconut_shell_charcoal.png'})` }} />
+        <div className="phero-bg" style={{ backgroundImage: `url(${p.photo})` }} />
         <div className="phero-shade" />
-        {!isCopra && <Embers n={20} />}
         <div className="wrap prod-hero-in">
           <div>
             <p className="eyebrow">{p.kicker}</p>
-            <h1>{p.name}</h1>
+            <h1><span className="grad">{p.name}</span></h1>
             <p className="phero-sub">{p.short}. {p.summary}</p>
             <div className="hero-btns">
               <Link href={`/contact?product=${encodeURIComponent(p.name)}`} className="btn btn-brand">Request a quote <ArrowRight size={16} /></Link>
@@ -39,7 +37,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
           <div className="prod-visual">
-            <div className="prod-photo"><Image src={p.photo} alt={p.name} fill priority sizes="(max-width:900px) 90vw, 40vw" /></div>
+            <div className="prod-photo"><Image src={p.photo} alt={p.photoAlt} fill priority sizes="(max-width:900px) 90vw, 40vw" /></div>
           </div>
         </div>
         <div className="brand-bar" />
@@ -47,20 +45,20 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <section className="factbar">
         <div className="wrap factbar-in">
-          {p.facts.map((f, i) => (
-            <Reveal key={f.label} delay={i * 80} className="fact"><strong>{f.value}</strong><span>{f.label}</span></Reveal>
+          {p.facts.map((f) => (
+            <Reveal key={f.label} className="fact"><strong>{f.value}</strong><span>{f.label}</span></Reveal>
           ))}
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap split">
-          <Reveal dir="left">
+          <Reveal>
             <p className="eyebrow">Overview</p>
             <h2>{isCopra ? 'Oil-rich kernel, dried right.' : 'Hard, dense, clean-burning carbon.'}</h2>
             <p className="lead">{p.lead}</p>
           </Reveal>
-          <Reveal dir="right" delay={100}>
+          <Reveal>
             <div className="forms">
               {p.forms.map((f, i) => (
                 <div className="form-card" key={f.title}><span>0{i + 1}</span><div><h4>{f.title}</h4><p>{f.text}</p></div></div>
@@ -93,7 +91,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </Reveal>
           <ol className="steps">
             {p.steps.map((s, i) => (
-              <Reveal key={s.title} delay={i * 90} className="step">
+              <Reveal key={s.title} className="step">
                 <li><span className="step-n">{i + 1}</span><h4>{s.title}</h4><p>{s.text}</p></li>
               </Reveal>
             ))}
@@ -105,12 +103,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="wrap">
           <Reveal className="sec-head">
             <p className="eyebrow">Applications</p>
-            <h2>Where {p.name} <span className="grad">is used.</span></h2>
+            <h2>Where <span className="grad">{p.name}</span> is used.</h2>
           </Reveal>
-          <div className="use-grid">
-            {p.uses.map((u, i) => (
-              <Reveal key={u.title} delay={i * 80} dir="zoom">
-                <div className="use-card"><span className="use-ic big"><Icon name={u.icon} size={26} /></span><h4>{u.title}</h4><p>{u.text}</p></div>
+          <div className={isCopra ? "use-grid" : "use-grid use-grid-charcoal"}>
+            {p.uses.map((u) => (
+              <Reveal key={u.title}>
+                <div className="use-card industry-use" tabIndex={0}><Icon name={u.icon} size={26} large /><h4>{u.title}</h4><p>{u.shortText ?? u.text}</p></div>
               </Reveal>
             ))}
           </div>
@@ -124,8 +122,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <h2>Packed for the <span className="grad">long voyage.</span></h2>
           </Reveal>
           <div className="pack-grid">
-            {p.packing.map((k, i) => (
-              <Reveal key={k.title} delay={i * 80}>
+            {p.packing.map((k) => (
+              <Reveal key={k.title}>
                 <div className="pack"><Package size={24} /><h4>{k.title}</h4><p>{k.text}</p></div>
               </Reveal>
             ))}
@@ -135,13 +133,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <section className="sec sec-sand">
         <div className="wrap other">
-          <Reveal dir="left"><p className="eyebrow">Also from us</p><h2>{other.name}</h2><p className="lead">{other.summary}</p>
+          <Reveal><p className="eyebrow">Also from us</p><h2>{other.name}</h2><p className="lead">{other.summary}</p>
             <Link href={`/products/${other.slug}`} className="btn btn-dark">View {other.name} <ArrowRight size={16} /></Link></Reveal>
-          <Reveal dir="right"><div className="other-visual"><Image src={other.photo} alt={other.name} fill sizes="(max-width:900px) 90vw, 40vw" /></div></Reveal>
+          <Reveal><div className="other-visual"><Image src={other.photo} alt={other.photoAlt} fill sizes="(max-width:900px) 90vw, 40vw" /></div></Reveal>
         </div>
       </section>
 
-      <CTA title={`Ready to order ${p.name}?`} />
+      <CTA title={<>Ready to order <span className="grad">{p.name}</span>?</>} />
     </>
   );
 }

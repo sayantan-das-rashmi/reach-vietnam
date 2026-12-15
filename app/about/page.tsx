@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { copraDryingPhoto } from '@/lib/products';
 import { Target, Handshake, Leaf, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
@@ -14,13 +15,13 @@ export default function About() {
 
       <section className="sec">
         <div className="wrap split">
-          <Reveal dir="left">
+          <Reveal>
             <p className="eyebrow">Our story</p>
             <h2>Specialists, <span className="grad">not generalists.</span></h2>
             <p className="lead">We chose to do two things well. Coconut Shell Charcoal and copra are both rooted in Philippine agriculture, both in steady global demand, and both reward a supplier that knows exactly what’s in every bag.</p>
             <p>That focus lets us build deep relationships at origin, tune our processing and grading to each product, and give buyers the consistency they need to plan production months ahead.</p>
           </Reveal>
-          <Reveal dir="right"><div className="about-visual"><div className="av-a"><Image src="/photos/coconut_shell_charcoal.png" alt="Coconut Shell Charcoal" fill sizes="30vw" /></div><div className="av-b"><Image src="/photos/copra-bag.webp" alt="Dried copra" fill sizes="30vw" /></div></div></Reveal>
+          <Reveal><div className="about-visual"><div className="av-a"><Image src="/photos/coconut_shell_charcoal.png" alt="Coconut Shell Charcoal" fill sizes="30vw" /></div><div className="av-b"><Image src={copraDryingPhoto.src} alt={copraDryingPhoto.alt} fill sizes="30vw" /></div></div></Reveal>
         </div>
       </section>
 
@@ -33,8 +34,8 @@ export default function About() {
               { i: ShieldCheck, t: 'Transparency', x: 'Test results and documents shared before you commit.' },
               { i: Handshake, t: 'Partnership', x: 'Long-term relationships with growers, mills and buyers.' },
               { i: Leaf, t: 'Responsibility', x: 'Turning agricultural by-products into valuable, sustainable products.' },
-            ].map((v, i) => (
-              <Reveal key={v.t} delay={i * 90} dir="zoom"><div className="val"><v.i size={30} /><h3>{v.t}</h3><p>{v.x}</p></div></Reveal>
+            ].map((v) => (
+              <Reveal key={v.t}><div className="val"><v.i size={30} /><h3>{v.t}</h3><p>{v.x}</p></div></Reveal>
             ))}
           </div>
         </div>
@@ -42,8 +43,8 @@ export default function About() {
 
       <section className="sec">
         <div className="wrap split">
-          <Reveal dir="left"><div className="wide-photo"><Image src="/photos/coconut_shell_charcoal_loading.png" alt="Container loading" fill sizes="50vw" /></div></Reveal>
-          <Reveal dir="right">
+          <Reveal><div className="wide-photo"><Image src="/photos/coconut_shell_charcoal_loading.png" alt="Container loading" fill sizes="50vw" /></div></Reveal>
+          <Reveal>
             <p className="eyebrow">Why Reach</p>
             <h2>A partner who <span className="grad">delivers.</span></h2>
             <ul className="ticks">
