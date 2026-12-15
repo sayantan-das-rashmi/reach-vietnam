@@ -6,7 +6,7 @@ export const company = {
   email: 'info@reachphillipinesworld.com',
   phone: { display: '+63 000 000 0000', dial: '+630000000000' }, // placeholder
   whatsapp: 'https://wa.me/630000000000', // placeholder
-  address: 'Metro Manila, Philippines', // placeholder — add full office address
+  address: 'Sinocan Corporate Center, Aseana Business Park, Bay City, Parañaque, Metro Manila 1700, Philippines',
 } as const;
 
 export const nav = [
