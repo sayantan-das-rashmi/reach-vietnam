@@ -14,7 +14,7 @@ export default function EnquiryForm({ defaultProduct = '' }: { defaultProduct?: 
       const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { setState('ok'); return; }
-      setMsg(j.error === 'not_configured' ? 'Our enquiry mailbox is not connected yet — please email or WhatsApp us directly.' : 'Something went wrong. Please check your details or contact us directly.');
+      setMsg(j.error === 'not_configured' ? 'Our enquiry mailbox is not connected yet — please email us directly.' : 'Something went wrong. Please check your details or contact us directly.');
     } catch { setMsg('Network error. Please try again or contact us directly.'); }
     setState('err');
   }

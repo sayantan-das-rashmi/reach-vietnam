@@ -4,8 +4,6 @@ export const company = {
   short: 'Reach Global Impex',
   tagline: 'Philippine-origin Coconut Shell Charcoal and copra, exported worldwide.',
   email: 'info@reachphillipinesworld.com',
-  phone: { display: '+63 000 000 0000', dial: '+630000000000' }, // placeholder
-  whatsapp: 'https://wa.me/630000000000', // placeholder
   address: 'Sinocan Corporate Center, Aseana Business Park, Bay City, Parañaque, Metro Manila 1700, Philippines',
 } as const;
 

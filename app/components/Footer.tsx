@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { company } from '@/lib/company';
 
 export default function Footer() {
@@ -27,8 +27,6 @@ export default function Footer() {
         <div>
           <h4>Get in touch</h4>
           <a href={`mailto:${company.email}`}><Mail size={15} /> {company.email}</a>
-          <a href={`tel:${company.phone.dial}`}><Phone size={15} /> {company.phone.display}</a>
-          <a href={company.whatsapp}><MessageCircle size={15} /> WhatsApp</a>
           <span><MapPin size={15} /> {company.address}</span>
         </div>
       </div>
